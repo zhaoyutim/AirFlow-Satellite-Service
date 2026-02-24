@@ -91,3 +91,33 @@ To initialize the active fire and progression DAGs:
    - `data/VIIRS/af`
 
    Rename each file to `data` so that each directory contains five files with different extensions, all named `data`.
+
+## Tuna Yield Forecast Pipeline (ESA + NASA + NOAA)
+
+A new Airflow DAG `dags/tuna_yield_dags.py` is included for tuna yield forecasting.
+
+- It fetches environmental/remote-sensing signals from **NASA** (POWER API), **NOAA** (OISST ERDDAP), and **ESA** (chlorophyll proxy time series).
+- It constructs **3D features** by expanding each signal across depth layers (`0m`, `50m`, `100m`) and temporal lags.
+- It performs correlation analysis and selects the highest-correlation top-3 3D features.
+- It trains a **LightGBM** multi-output model and predicts tuna yield for **day+3 to day+7**.
+- Outputs are written under `data/tuna_forecast/`:
+  - `tuna_environment_dataset.csv`
+  - `selected_3d_features.json`
+  - `tuna_yield_forecast.json`
+
+
+## Tuna Forecast Frontend Dashboard
+
+A stable dependency-free frontend is provided at `dashboard/app.py` (built on Python stdlib HTTP server) to visualize all environmental signals and tuna yield forecasts.
+
+### Features
+- Dashboard page for NASA/NOAA/ESA latest values and historical trend charts.
+- Visualization of the selected top-3 correlated 3D features.
+- 3-7 day tuna yield forecast chart and value list.
+- API endpoint `GET /api/forecast` for programmatic access from any browser client.
+
+### Run
+```bash
+python dashboard/app.py
+```
+Then open `http://localhost:8090`.
