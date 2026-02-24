@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tuna Forecast Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Tuna Yield Forecast Dashboard</h1>
+    <p class="subtitle">可视化 ESA / NASA / NOAA 全部环境特征 + 3~7 天产量预测</p>
+
+    <section id="status" class="card"></section>
+
+    <section class="grid">
+      <article class="card"><h3>Latest Date</h3><p id="latestDate">-</p></article>
+      <article class="card"><h3>Records</h3><p id="records">-</p></article>
+    </section>
+
+    <section class="card">
+      <h2>Current Environmental Snapshot</h2>
+      <ul id="summaryList"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Top-3 Correlated 3D Features</h2>
+      <ol id="featuresList"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Environmental Variables (recent 60 days)</h2>
+      <canvas id="envChart" width="940" height="280"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Historical Tuna Yield Signal</h2>
+      <canvas id="yieldChart" width="940" height="280"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Predicted Yield (Day+3 ~ Day+7)</h2>
+      <canvas id="forecastChart" width="940" height="280"></canvas>
+      <ul id="forecastList"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
